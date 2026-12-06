@@ -1,0 +1,9 @@
+vllm==0.17.0
+flashinfer-cubin==0.6.4
+transformers>=4.56,<5
+openai>=1.40
+bm25s
+numpy
+pandas
+matplotlib
+tqdm

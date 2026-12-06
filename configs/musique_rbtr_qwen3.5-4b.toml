@@ -1,0 +1,25 @@
+# ReAct agent with RBTR (N=1) on all 2,417 MuSiQue dev questions.
+# Qwen3.5-4B is both the agent and the judge, served on port 8000 (scripts/serve_qwen.sh).
+name = "musique_rbtr_qwen3.5-4b"
+
+[model]
+name = "Qwen/Qwen3.5-4B"
+base_url = "http://localhost:8000/v1"
+seed = 0
+
+[judge]
+name = "Qwen/Qwen3.5-4B"
+base_url = "http://localhost:8000/v1"
+
+[dataset]
+name = "musique"
+data = "data/musique"     # folder made by scripts/build_corpus.py
+n = 0                     # 0 = all questions
+seed = 0
+
+[agent]
+type = "react_stop_rule"  # "react" for plain ReAct, "lower_bound" for the LowerBound agent
+n = 1                     # redundancy limit N
+retriever = "bm25"
+max_steps = 30
+threads = 16
