@@ -1,8 +1,8 @@
-# RBTR: Redundancy-Based Tool Removal
+# RBTR: Repetition-Based Tool Removal
 
 LLM agents keep calling tools even after they have what they need to answer. RBTR is a simple fix for this. For
 every tool we keep track of what it has returned. If a tool call brings back nothing new, we count it as a
-redundant call, and once a tool has N redundant calls in a row we remove it from the agent's tool list. When no
+repeated call, and once a tool has N repeated calls in a row we remove it from the agent's tool list. When no
 tools are left, the agent has to answer. We use N=1.
 
 There is no training and no change to the prompt, so it can be added on top of any ReAct agent.
